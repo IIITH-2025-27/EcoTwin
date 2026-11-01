@@ -37,7 +37,7 @@ query_year (the `year` param — the frontend sends the selected region's year �
     -> embedding similarity search ending at query_year -> ranked twin lakes,
        each with its own matched_year (aligned with query_year)
     -> target's lake_features row at query_year (or latest earlier year)
-    -> compute 5 ecological indices (anchor_indices)
+    -> compute 4 ecological indices (anchor_indices)
     -> for each twin, for h = 1..3: delta = index(matched_year + h) - index(matched_year)
     -> weighted_score(index, h) = sum(normalized_weight * delta) over twins with data at h
     -> expected_value(index, h) = anchor_indices[index] + weighted_score(index, h)
@@ -51,7 +51,7 @@ unless that year has no lake features.
 Implementation: `app/services/ecological_forecast_service.py`,
 `EcologicalForecastService.generate_ecological_forecast`.
 
-## 1. The five indices
+## 1. The four indices
 
 Computed on-the-fly from `lake_features` band means (B3, B4, B5, B7, B8 from
 the main download stack). Implementation:
@@ -63,12 +63,6 @@ the main download stack). Implementation:
 | `ndvi` | `(B8 − B4) / (B8 + B4)` | Vegetation vigor |
 | `ndwi` | `(B3 − B8) / (B3 + B8)` | Water mask / wetness (McFeeters) |
 | `turbidity_ratio` | `(B4 − B3) / (B4 + B3)` | Water clarity / suspended sediment |
-| `red_edge_slope` | `(ρB7 − ρB5) / 78 × 100` (Δλ between 705 nm and 783 nm, ρ = band mean / 10000) | Pigment concentration trend, units: reflectance per 100 nm |
-
-Band means in `lake_features` are Sentinel-2 L2A digital numbers (reflectance
-× 10000). The normalised-difference indices don't depend on that scale, but
-Red Edge Slope does, so it is computed on true reflectance. Per 100 nm keeps
-it on the same order as the other indices (typically ~±0.03 over water).
 
 Each index is `None` only when one of *its own* bands is missing/non-finite
 for that lake-year; the others are still computed. Divisions near zero return
@@ -189,8 +183,8 @@ threshold(index, h) = 0.5 × median |index(lake, y + h) − index(lake, y)|
 
 A forecast change counts as up/down only when the twins agree on a move
 larger than half of a typical h-year fluctuation for that index. With fewer
-than 30 lake-year pairs, `_FALLBACK_THRESHOLDS` applies (0.005 for the ratio
-indices, 0.001 for Red Edge Slope). The thresholds are cached per process for
+than 30 lake-year pairs, `_FALLBACK_THRESHOLDS` applies (0.005 for every
+index). The thresholds are cached per process for
 an hour, logged when computed, returned per year as
 `YearlyDirection.threshold`, and listed in `audit_report.classification_rule`.
 
@@ -232,7 +226,7 @@ EcologicalForecastResponse(
                 # ... 2027, 2028
             ],
         ),
-        # ... ndvi_b7, ndwi, turbidity_ratio, red_edge_slope
+        # ... ndvi, ndwi, turbidity_ratio
     ],
     twins_used=[
         TwinContribution(
@@ -318,7 +312,7 @@ don't have to re-derive "which twins fed into this year's score" from
 
 - `app/services/ecological_forecast_service.py` — orchestration: anchor,
   twin deltas, weighted score, expected value, classification
-- `app/services/index_calculator.py` — the five index formulas
+- `app/services/index_calculator.py` — the four index formulas
 - `app/services/similarity_service.py` — five-year trajectory matching /
   twin selection
 - `app/schemas/forecast.py` — `EcologicalForecastResponse` and nested schemas

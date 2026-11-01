@@ -16,11 +16,11 @@ def _bands(b5: float, b7: float = 300.0) -> dict:
     }
 
 
-def test_red_edge_slope_uses_true_reflectance_per_100nm():
-    indices = compute_ecological_indices(**_bands(b5=500.0, b7=300.0))
+def test_computes_the_four_forecast_indices():
+    indices = compute_ecological_indices(**_bands(b5=500.0))
 
-    # (0.03 − 0.05) / 78 nm × 100 nm
-    assert indices["red_edge_slope"] == pytest.approx(-0.02 / 78 * 100)
+    assert set(indices) == {"ndci", "ndvi", "ndwi", "turbidity_ratio"}
+    assert set(indices) == set(eco._INDEX_KEYS)
 
 
 def test_ratio_indices_are_unchanged_by_reflectance_scale():
@@ -53,7 +53,7 @@ def test_direction_thresholds_fall_back_with_too_few_samples():
     thresholds = eco._compute_direction_thresholds(indices_by_lake)
 
     assert thresholds["ndci"][1] == eco._FALLBACK_THRESHOLDS["ndci"]
-    assert thresholds["red_edge_slope"][3] == eco._FALLBACK_THRESHOLDS["red_edge_slope"]
+    assert thresholds["turbidity_ratio"][3] == eco._FALLBACK_THRESHOLDS["turbidity_ratio"]
 
 
 def test_classify_uses_given_threshold():

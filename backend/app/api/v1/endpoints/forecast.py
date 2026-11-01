@@ -94,8 +94,8 @@ async def get_ecological_forecast(
     Generate an ecological index forecast for a region.
 
     Uses embedding-based similarity search to find twin lakes, then
-    extracts directional trends (NDCI, NDVI-B7, Turbidity Ratio,
-    Red Edge Slope) from those twins' future index values and projects
+    extracts directional trends (NDCI, NDVI, NDWI, Turbidity Ratio)
+    from those twins' future index values and projects
     them onto the target lake's current indices.
 
     Returns per-index trend direction, magnitude, projections, and

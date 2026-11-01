@@ -88,7 +88,7 @@ _MIN_TWINS_FOR_DIRECTION: int = 2
 # Forecast horizon (years into the future)
 _FORECAST_HORIZON: int = 3
 
-_INDEX_KEYS: List[str] = ["ndci", "ndvi", "ndwi", "turbidity_ratio", "red_edge_slope"]
+_INDEX_KEYS: List[str] = ["ndci", "ndvi", "ndwi", "turbidity_ratio"]
 
 # Direction thresholds are data-driven: a weighted change counts as up/down
 # only when it exceeds this fraction of the median absolute change of that
@@ -99,14 +99,12 @@ _NOISE_FRACTION: float = 0.5
 # fallback threshold is used instead.
 _MIN_NOISE_SAMPLES: int = 30
 
-# Fallback thresholds, in each index's own units (Red Edge Slope is
-# reflectance per 100 nm, typically ~±0.03 over water)
+# Fallback thresholds, in each index's own units
 _FALLBACK_THRESHOLDS: Dict[str, float] = {
     "ndci": 0.005,
     "ndvi": 0.005,
     "ndwi": 0.005,
     "turbidity_ratio": 0.005,
-    "red_edge_slope": 0.001,
 }
 
 # The noise estimate scans every lake_features row, so it is cached per
@@ -119,7 +117,6 @@ _INDEX_LABELS: Dict[str, str] = {
     "ndvi": "NDVI (Vegetation Vigor)",
     "ndwi": "NDWI (Water Mask)",
     "turbidity_ratio": "Turbidity",
-    "red_edge_slope": "Red Edge Slope (Pigment Trend)",
 }
 
 _DIRECTION_ARROWS: Dict[str, str] = {

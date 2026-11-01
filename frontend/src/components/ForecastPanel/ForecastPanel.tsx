@@ -33,7 +33,6 @@ const ECO_CHART_INDICES = [
   { key: 'ndvi', label: 'NDVI', color: '#22c55e' },
   { key: 'ndwi', label: 'NDWI', color: '#3b82f6' },
   { key: 'turbidity_ratio', label: 'Turbidity', color: '#f59e0b' },
-  { key: 'red_edge_slope', label: 'RE Slope', color: '#a855f7' },
 ] as const;
 
 type EcoChartKey = (typeof ECO_CHART_INDICES)[number]['key'];
@@ -391,7 +390,6 @@ const ECO_INDICES = [
   { key: 'ndvi', label: 'NDVI', desc: 'Vegetation Vigor', color: '#22c55e' },
   { key: 'ndwi', label: 'NDWI', desc: 'Water mask / wetness', color: '#3b82f6' },
   { key: 'turbidity_ratio', label: 'Turbidity', desc: 'NDWI-conditioned turbidity metric', color: '#f59e0b' },
-  { key: 'red_edge_slope', label: 'RE Slope', desc: 'Pigment Trend', color: '#a855f7' },
 ] as const;
 
 const DIR_ARROW: Record<string, string> = { up: '↑', down: '↓', stable: '→', uncertain: '?' };

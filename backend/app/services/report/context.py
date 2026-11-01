@@ -81,7 +81,7 @@ def format_score(score: Optional[float]) -> str:
     return f"{score * 100:.1f}%" if score is not None else "—"
 
 
-# Same five series, colours, and ordering as ECO_CHART_INDICES in
+# Same four series, colours, and ordering as ECO_CHART_INDICES in
 # frontend/src/components/ForecastPanel/ForecastPanel.tsx, so the report
 # chart matches what the Forecast panel renders in the UI.
 _ECO_CHART_INDICES: list[tuple[str, str, str]] = [
@@ -89,7 +89,6 @@ _ECO_CHART_INDICES: list[tuple[str, str, str]] = [
     ("ndvi", "NDVI", "#22c55e"),
     ("ndwi", "NDWI", "#3b82f6"),
     ("turbidity_ratio", "Turbidity", "#f59e0b"),
-    ("red_edge_slope", "RE Slope", "#a855f7"),
 ]
 
 
